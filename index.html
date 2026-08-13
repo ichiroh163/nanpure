@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ナンプレ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="brand">
+      <p class="brand__sub" id="subtitle">むずかしさを選んでください</p>
+    </header>
+
+    <section class="screen screen--menu" id="menu-screen" aria-label="むずかしさ選択">
+      <div class="difficulty" role="group" aria-label="むずかしさ">
+        <button type="button" class="diff-btn" data-level="1">かんたん</button>
+        <button type="button" class="diff-btn" data-level="2">やさしい</button>
+        <button type="button" class="diff-btn" data-level="3">ふつう</button>
+        <button type="button" class="diff-btn" data-level="4">むずかしい</button>
+        <button type="button" class="diff-btn" data-level="5">とてもむずかしい</button>
+      </div>
+    </section>
+
+    <section class="screen screen--game is-hidden" id="game-screen" aria-label="ゲーム">
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="ナンプレ盤面"></div>
+      </div>
+
+      <aside class="side">
+        <p class="side__level" id="side-level" aria-live="polite"></p>
+        <div class="pad" role="group" aria-label="数字キー">
+          <button type="button" class="pad__btn" data-num="1">1</button>
+          <button type="button" class="pad__btn" data-num="2">2</button>
+          <button type="button" class="pad__btn" data-num="3">3</button>
+          <button type="button" class="pad__btn" data-num="4">4</button>
+          <button type="button" class="pad__btn" data-num="5">5</button>
+          <button type="button" class="pad__btn" data-num="6">6</button>
+          <button type="button" class="pad__btn" data-num="7">7</button>
+          <button type="button" class="pad__btn" data-num="8">8</button>
+          <button type="button" class="pad__btn" data-num="9">9</button>
+          <button type="button" class="pad__btn pad__btn--erase" data-num="0" aria-label="消す">消す</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="action-btn action-btn--submit" id="btn-submit">提出</button>
+          <button type="button" class="action-btn" id="btn-reset">リセット</button>
+          <button type="button" class="action-btn" id="btn-menu">むずかしさへ</button>
+          <button type="button" class="action-btn" id="btn-new">あたらしい問題</button>
+          <button type="button" class="action-btn action-btn--debug" id="btn-fill-answer">検証：正解を入れる</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="overlay is-hidden" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="overlay__card">
+      <p class="overlay__title" id="result-title">おめでとう</p>
+      <p class="overlay__text" id="result-text"></p>
+      <button type="button" class="action-btn action-btn--primary" id="btn-result-ok">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
